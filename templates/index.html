@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CustomerPulse AI — Omnichannel Intelligence</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#F8F8F6;color:#1a1a1a;min-height:100vh}
+.topbar{background:#fff;border-bottom:1px solid #e5e5e0;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:100}
+.logo-row{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;border-radius:8px;background:#185FA5;display:flex;align-items:center;justify-content:center}
+.logo-icon i{color:#fff;font-size:18px}
+.logo-title{font-size:17px;font-weight:600;color:#1a1a1a}
+.logo-sub{font-size:11px;color:#666}
+.live-badge{display:flex;align-items:center;gap:6px;font-size:12px;color:#0F6E56;background:#E1F5EE;border:1px solid #9FE1CB;padding:4px 12px;border-radius:20px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#0F6E56;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.main{max-width:1100px;margin:0 auto;padding:24px 16px}
+.nav-tabs{display:flex;gap:2px;background:#fff;border:1px solid #e5e5e0;border-radius:10px;padding:4px;margin-bottom:20px;flex-wrap:wrap}
+.nav-tab{padding:8px 16px;font-size:13px;cursor:pointer;border-radius:7px;color:#666;background:none;border:none;display:flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500}
+.nav-tab.active{background:#185FA5;color:#fff}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.metric-card{background:#fff;border-radius:10px;padding:16px;border:1px solid #e5e5e0}
+.metric-label{font-size:12px;color:#666;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.metric-value{font-size:26px;font-weight:600;color:#1a1a1a}
+.card{background:#fff;border-radius:10px;padding:16px;border:1px solid #e5e5e0;margin-bottom:14px}
+.card-head{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:12px}
+.feed-list{display:flex;flex-direction:column;gap:10px}
+.feed-item{background:#fff;border-radius:10px;padding:14px;border-left:4px solid #ccc;border:1px solid #e5e5e0;border-left-width:5px;margin-bottom:8px}
+.feed-item.sev-High{border-left-color:#E24B4A}
+.feed-item.sev-Medium{border-left-color:#BA7517}
+.feed-item.sev-Low{border-left-color:#1D9E75}
+.feed-meta{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.sbadge{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600}
+.sbadge.Instagram{background:#FAECE7;color:#993C1D}
+.sbadge.LinkedIn{background:#E6F1FB;color:#0C447C}
+.sbadge.Website{background:#EAF3DE;color:#3B6D11}
+.sbadge.Reddit{background:#FFEAE5;color:#C13613}
+.sbadge.Facebook{background:#EBF2FF;color:#184DA8}
+.cat-tag{font-size:10px;padding:3px 8px;border-radius:20px;background:#f0f0ec;color:#555}
+.ai-flag{font-size:10px;background:#EEEDFE;color:#3C3489;padding:3px 8px;border-radius:20px;display:inline-flex;align-items:center;gap:3px}
+.feed-text{font-size:13px;color:#1a1a1a;margin-bottom:8px;line-height:1.5}
+.feed-foot{display:flex;align-items:center;justify-content:between;font-size:11px;color:#666}
+.sim-panel{background:#fff;border:1px solid #e5e5e0;border-radius:10px;padding:16px;margin-bottom:20px}
+.sim-form{display:flex;gap:10px;margin-top:10px}
+.sim-form select, .sim-form input{padding:8px;border:1px solid #e5e5e0;border-radius:6px;font-size:13px}
+.sim-form input{flex:1}
+.sim-btn{background:#185FA5;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo-row">
+    <div class="logo-icon"><i class="ti ti-antenna-bars-5"></i></div>
+    <div>
+      <div class="logo-title">CustomerPulse AI</div>
+      <div class="logo-sub">Westside · Zudio — Omnichannel Feedback Intelligence</div>
+    </div>
+  </div>
+  <div class="live-badge"><span class="live-dot"></span>Live tracking active</div>
+</div>
+
+<div class="main">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('overview')"><i class="ti ti-dashboard"></i>Overview</button>
+    <button class="nav-tab" onclick="showTab('social')"><i class="ti ti-social"></i>Live Feedback Stream</button>
+  </div>
+
+  <!-- OVERVIEW PANEL -->
+  <div id="tab-overview" class="tab-panel active">
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-label">Instagram</div><div class="metric-value" id="m-insta">-</div></div>
+      <div class="metric-card"><div class="metric-label">LinkedIn</div><div class="metric-value" id="m-link">-</div></div>
+      <div class="metric-card"><div class="metric-label">Website</div><div class="metric-value" id="m-web">-</div></div>
+      <div class="metric-card"><div class="metric-label">Reddit</div><div class="metric-value" id="m-reddit">-</div></div>
+      <div class="metric-card"><div class="metric-label">Facebook</div><div class="metric-value" id="m-fb">-</div></div>
+      <div class="metric-card"><div class="metric-label">High Urgency</div><div class="metric-value" id="m-high" style="color:#A32D2D">-</div></div>
+      <div class="metric-card"><div class="metric-label">Avg Sentiment</div><div class="metric-value" id="m-sent">-</div></div>
+    </div>
+    
+    <div class="card">
+      <div class="card-head"><i class="ti ti-git-fork"></i> Actionable Feedback Status Loops</div>
+      <p style="font-size: 13px; color:#555; line-height: 1.5;">
+        When the AI engine processes 3 or more <strong>High Severity</strong> complaints belonging to a single product defect cluster (e.g. Quality breaches), the pipeline auto-locks the batch parameters and exports an explicit corrective layout to <code>/feedback_reports/</code> for production dispatch.
+      </p>
+    </div>
+  </div>
+
+  <!-- SOCIAL FEED PANEL -->
+  <div id="tab-social" class="tab-panel">
+    <div class="sim-panel">
+      <strong>Ingest Omnichannel Live Post (Simulated Pipeline Entry)</strong>
+      <div class="sim-form">
+        <select id="inp-source">
+          <option value="Instagram">Instagram</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Website">Website</option>
+          <option value="Reddit">Reddit</option>
+          <option value="Facebook">Facebook</option>
+        </select>
+        <input type="text" id="inp-user" placeholder="@username or Author Name">
+        <input type="text" id="inp-text" placeholder="Type customer text here (English, Hindi, or Hinglish)...">
+        <button class="sim-btn" onclick="submitPost()">Process with AI</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">Real-time Classification Feed</div>
+      <div class="feed-list" id="feed-container"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+async function loadMetrics() {
+  const res = await fetch('/api/metrics');
+  const d = await res.json();
+  document.getElementById('m-insta').innerText = d.Instagram;
+  document.getElementById('m-link').innerText = d.LinkedIn;
+  document.getElementById('m-web').innerText = d.Website;
+  document.getElementById('m-reddit').innerText = d.Reddit;
+  document.getElementById('m-fb').innerText = d.Facebook;
+  document.getElementById('m-high').innerText = d.High;
+  document.getElementById('m-sent').innerText = d.AvgSentiment;
+}
+
+async function loadFeed() {
+  const res = await fetch('/api/feed');
+  const posts = await res.json();
+  const container = document.getElementById('feed-container');
+  
+  container.innerHTML = posts.map(p => `
+    <div class="feed-item sev-${p.severity}">
+      <div class="feed-meta">
+        <span class="sbadge ${p.source}">${p.source}</span>
+        <span class="cat-tag">${p.category}</span>
+        <span class="cat-tag" style="background:#e0f2fe; color:#0369a1">${p.brand}</span>
+        <span class="ai-flag"><i class="ti ti-cpu"></i> Sent: ${p.sentiment}</span>
+      </div>
+      <div class="feed-text">${p.text}</div>
+      <div class="feed-foot">
+        <span>By ${p.user}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function submitPost() {
+  const text = document.getElementById('inp-text').value;
+  const source = document.getElementById('inp-source').value;
+  const user = document.getElementById('inp-user').value || 'AnonymousUser';
+  
+  if(!text) return alert("Please include post content text.");
+  
+  const res = await fetch('/api/ingest', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({text, source, user})
+  });
+  
+  const outcome = await res.json();
+  if(outcome.processed_as.feedback_loop_triggered) {
+    alert(`🚨 CRITICAL ISSUE CLUSTER DETECTED:\nAn automated Quality Warning has been issued directly to the Vendor Management hub! Check the backend directory.`);
+  }
+  
+  document.getElementById('inp-text').value = '';
+  loadMetrics();
+  loadFeed();
+}
+
+// Initial Bootstrap load
+loadMetrics();
+loadFeed();
+</script>
+</body>
+</html>
